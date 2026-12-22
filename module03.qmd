@@ -580,7 +580,7 @@ symptoms_manifest %>%
 
 ```
 
-Whoops! What do you notice above about our results? The proportion is returning the total number of female cases out of the total number of female cases, and vice-versa for males. This is because our .groups remain in effect in the summarize() function until we say otherwise. To get the correct proportions, we'll need to adjust our code.
+Whoops! What do you notice above about our results? The proportion is returning the total number of female cases out of the total number of female cases, and vice-versa for males. This is because our *.groups* remain in effect in the summarize() function until we say otherwise. To get the correct proportions, we'll need to adjust our code.
 
 ```{r}
 # summarize proportions of male and females, after dropping the groups
@@ -595,14 +595,14 @@ In the above summarize() call, we've told R that groups should be dropped in the
 
 #### Cases reporting with Fever
 
-For this one, we'll use mutate to create a new variable called "Fever" based on the temperature values, and then summarize the data. Let's define "fever" as any case temperature over 38 degrees Celsius.
+For this one, we'll use mutate to create a new variable called "fever" based on the temperature values, and then summarize the data. Let's define "fever" as any case temperature over 38 degrees Celsius.
 
 ```{r}
 
 #create a new fever variable for any temperature over 38 degrees
 symptoms_manifest <- 
   symptoms_manifest %>% 
-  mutate(Fever = case_when(
+  mutate(fever = case_when(
     pass.temp > 38.0 ~ 1, 
     pass.temp <= 38.0 ~ 0, 
     TRUE ~ NA
@@ -610,7 +610,7 @@ symptoms_manifest <-
 
 # Summarize the numbers of cases presenting with fever
 symptoms_manifest %>% 
-  count(Fever)
+  count(fever)
 
 
 ```
@@ -638,7 +638,7 @@ symptoms_manifest %>%
 
 symptoms_manifest %>%
   group_by(age.group) %>%
-  count(Fever)
+  count(fever)
   
 ```
 
@@ -768,7 +768,7 @@ symptoms_manifest %>%
   group_by(onset.date) %>%
   summarize( 
     across(
-      c(vomiting, diarrhea, headache, bloody.stool, Fever),
+      c(vomiting, diarrhea, headache, bloody.stool, fever),
       ~ sum(.x, na.rm = TRUE)
       )
     )
@@ -797,7 +797,7 @@ symptoms_manifest %>%
   group_by(`Member Status`) %>%
   summarize(
     across(
-      c(bloody.stool, Fever),
+      c(bloody.stool, fever),
       ~ sum(.x, na.rm = TRUE)
       )
     )
@@ -812,7 +812,7 @@ symptoms_manifest %>%
   group_by(`Boarding Date`) %>%
   summarize(
     across(
-      c(bloody.stool, Fever),
+      c(bloody.stool, fever),
       ~ sum(.x, na.rm = TRUE)
       )
     )

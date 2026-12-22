@@ -43,12 +43,15 @@ Please embed your epidemiological curve of serious illnesses from Module 3 here,
 
 ```{r, echo=FALSE}
 
-# Note 1: including echo=FALSE in the code chunk settings prevents the code from being printed to the output in the report.
+# OPTION 1: Here's the code from module 3 - totally works, though a little basic! 
 
-# Note 2: If you want to suppress the output from reading in a data set, you can wrap the read_tsv() function inside of the 
-# suppressMessages() function like so: 
+# symptoms_manifest %>%
+#   group_by(onset.date) %>%
+#   count() %>% 
+#   ggplot(aes(x = onset.date, y = n)) + 
+#   geom_col()
 
-# suppressMessages(symptoms_manifest <- read_tsv("participant_data/module4/symptoms_manifest.tsv"))
+# OPTION 2: If you have time, try making something a little more visually appealing. Google ggplot2 options or visit https://ggplot2.tidyverse.org/ or https://r-graph-gallery.com/ggplot2-package.html. Don't worry if you don't get this far - we'll be going many of these options in the upcoming R for Data Visualization (RDV) course.  
 
 ```
 

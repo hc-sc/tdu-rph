@@ -169,13 +169,13 @@ A common practice in foodborne outbreak epidemiology is calculating attack rates
 
 Before we can calculate attack rates from our food exposures information, we'll need to do two things.
 
-1.  We'll want to join our symptoms and food exposures datasets using one of the joins that we practiced in Module 3. You'll notice in this module that we have datasets that are quite different in terms of the numbers of observations. You'll need to decide what you want to do with the additional passenger data in the food exposures dataset. You may elect to use a join type that either drops observations that do not have a match (i.e., left join, right join, inner join) or use one that keeps all observations (e.g., full join) and filter/perform calculations accordingly.
+1.  We'll want to join our symptoms and food exposures datasets using one of the joins that we practiced in Module 3. You'll notice in this module that we have datasets that are quite different in terms of the numbers of observations. You'll need to decide what you want to do with the additional passenger data in the food exposures dataset. You may elect to use a join type that either drops observations that do not have a match (i.e., left join, right join, inner join) or use one that keeps all observations (e.g., full join) before filtering and performing calculations accordingly.
 
-2.  We'll also need to figure out who we consider as ill from our symptoms dataset, in other words, we'll want to think about our **case definitions**. We saw in Module 3 that our symptoms dataset included individuals with dates of illness onset from February 10th up to February 14th, and that some individuals had more severe symptoms than others (e.g., bloody stool and fever). Since we appear to have passengers with symptoms of both general illness, and more severe illness, we should consider creating a case definition for each. For the general illness case definition, we'll include **all individuals that reported to the infirmary between February 10th and 14th**. For the more serious illness, we'll include **all passengers aboard the S. S. Rainbow Cake**, with **symptoms of bloody stool OR fever**,and **symptom onset dates between February 10th and 14th**.
+2.  We'll also need to figure out who we consider as ill from our symptoms dataset. In other words, we'll want to think about our **case definitions**. We saw in Module 3 that our symptoms dataset included individuals with dates of illness onset from February 10th up to February 14th, and that some individuals had more severe symptoms than others (e.g., bloody stool and fever). Since we appear to have passengers with symptoms of both general illness, and more severe illness, we should consider creating a case definition for each. For the general illness case definition, we'll include **all individuals that reported to the infirmary between February 10th and 14th**. For the more serious illness, we'll include **all passengers aboard the S. S. Rainbow Cake**, with **symptoms of bloody stool OR fever**,and **symptom onset dates between February 10th and 14th**.
 
-Alright, let's start getting into the data! Since we've spent so much time practicing these operations already - we'd like you to try your hand at the R code by yourself first. If you get stuck, or finish and want to compare to how we did things - click the drop-down to see our code.(Note: if you want a good place to start, try copy and pasting some of the code from Module 3).
+Alright, let's start getting into the data! Since we've spent so much time practicing these operations already - **we recommend that you to try your hand at the R code by yourself first**. If you get stuck, or want to compare to how we did things - click the drop-down to see our code.(Note: if you want a good place to start, try copy and pasting some of the code from Module 3).
 
-Think about the two operations that we just listed above. How, and in what order would you go about doing these? Remember, there's really no wrong answer to how you decide to code things - over time, everyone develops their own personal style for what works best for them. If you're not sure whether you're doing things in a sensible way, or you're worried someone (i.e., future you) won't be able to follow your code, use lots of #comments so to make it easier to figure out later!
+Think about the two operations that we just listed above (joining and recoding). How, and in what order would you go about doing these? Remember, there's really no wrong answer to how you decide to code things - over time, everyone develops their own personal style for what works best for them. If you're not sure whether you're doing things in a sensible way, or you're worried someone (i.e., future you) won't be able to follow your code, use lots of **#comments** so that it is easier to figure out later!
 
 <details>
 
@@ -348,7 +348,7 @@ After reviewing the attack rates of each food item - are there any that stand ou
 
 Repeat the analysis using the **serious illness case definition** and compare your results. What are your best epidemiological recommendations at this time? Are there other analyses that you would want to complete to be more confident in your assertions?
 
-## Part C: Flexing your R expertise
+## Part C: *Flexing* your R expertise
 
 After working through your calculations for the food exposures, you receive the following email from the ship's steward:
 
@@ -632,12 +632,22 @@ ar_srs_table
 
 The captain asked for a nice report - and that's what we're going to deliver!
 
-In your `participant_data/module4/scripts` folder you should find a file called `SSRainbowCake_EpiSummary.Rmd`.
+In your `participant_data/module4/scripts` folder you should find two different files:
 
-This is an RMarkdown document template that you can use to draft up a summary of the epidemiological investigation to date for the ship's captain.
+1. `SSRainbowCake_EpiSummary.Rmd`
+2. `SSRainbowCake_EpiSummary_ANSWERKEY.Rmd`
 
-You'll need to go back through your results from the previous modules to find the information to complete the different sections.
+The first file is an RMarkdown document template that you can use to draft up a summary of the epidemiological investigation for the ship's captain.
+You'll need to go back through your results from the previous modules to find the information and code to complete the different sections. To make your lives a little easier, we've saved some of the output data sets (post-cleaning and joining) in your `participant_data/module4/data` folder so that you don't need to go back and repeat some of the longer analyses used to clean and manipulate the final datasets. These should let you create your tables and charts directly. Your report should include at least 1 figure (the epidemiologic curve from Module 3) and 1 table (attack rate table including general and serious illnesses from Module 4). Apart from that, feel free to be as creative as you like.
 
-Your report should include at least 1 figure (the epidemiologic curve from Module 3) and 1 table (attack rate table including general and serious illnesses from Module 4). Apart from that, feel free to be as creative as you like.
 
-When you're finished, hit the knit button at the top of your RStudio window to compile your report into a PDF document that you can share with the captain of the **S. S. Rainbow Cake**.
+The second file (`SSRainbowCake_EpiSummary_ANSWERKEY.Rmd`) contains all the code and comments to help you produce a final Rmarkdown report for the course. As always, we want these courses to be adapted to your learning style and preference. If you want to just read through the pre-generated report file and try to digest what the code is doing, then please feel free to do so! 
+
+When you're finished, hit the **knit** button at the top of your RStudio window to compile your report into a PDF document that you can share with the captain of the **S. S. Rainbow Cake**. (Note: sometimes getting `tinytex` installed and working correctly on a work computer can prove challenging. If this happens to you - feel free to change the output of your .rmd to **html_document** instead of **pdf_document**)
+
+Your report will look slightly differently depending on whether you chose to output using the html format (left) or pdf format (right). Of course, a great many styles, fonts, and formats are available to customize your report to your choosing. 
+
+![RMD outputs: HTML format (left); PDF output (right)](pics/module4_RMDreportformats.jpg){fig-alt="Two different output formats for an R Markdown report. The left side shows HTML output, and the right side shows PDF output." fig-align="center" width="800px"}
+
+
+

@@ -2,30 +2,34 @@
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
   <url>
     <loc>https://hc-sc.github.io/tdu-rph/readme.html</loc>
-    <lastmod>2026-01-26T14:48:08.649Z</lastmod>
+    <lastmod>2026-01-30T14:56:58.738Z</lastmod>
   </url>
   <url>
-    <loc>https://hc-sc.github.io/tdu-rph/module04.html</loc>
-    <lastmod>2026-01-28T01:07:50.001Z</lastmod>
+    <loc>https://hc-sc.github.io/tdu-rph/participant_data/module4/scripts/SSRainbowCake_EpiSummary.html</loc>
+    <lastmod>2026-12-21T17:32:25.857Z</lastmod>
   </url>
   <url>
-    <loc>https://hc-sc.github.io/tdu-rph/module02.html</loc>
-    <lastmod>2026-01-14T18:52:54.398Z</lastmod>
-  </url>
-  <url>
-    <loc>https://hc-sc.github.io/tdu-rph/index.html</loc>
-    <lastmod>2026-01-29T14:33:53.005Z</lastmod>
+    <loc>https://hc-sc.github.io/tdu-rph/module03.html</loc>
+    <lastmod>2026-12-15T14:16:55.686Z</lastmod>
   </url>
   <url>
     <loc>https://hc-sc.github.io/tdu-rph/module01.html</loc>
     <lastmod>2026-01-29T22:13:02.753Z</lastmod>
   </url>
   <url>
-    <loc>https://hc-sc.github.io/tdu-rph/module03.html</loc>
-    <lastmod>2026-01-26T22:17:00.808Z</lastmod>
+    <loc>https://hc-sc.github.io/tdu-rph/index.html</loc>
+    <lastmod>2026-12-22T16:46:42.601Z</lastmod>
   </url>
   <url>
-    <loc>https://hc-sc.github.io/tdu-rph/participant_data/module4/scripts/SSRainbowCake_EpiSummary.html</loc>
-    <lastmod>2026-01-22T05:09:34.285Z</lastmod>
+    <loc>https://hc-sc.github.io/tdu-rph/module02.html</loc>
+    <lastmod>2026-01-14T18:52:54.398Z</lastmod>
+  </url>
+  <url>
+    <loc>https://hc-sc.github.io/tdu-rph/module04.html</loc>
+    <lastmod>2026-12-22T19:10:16.224Z</lastmod>
+  </url>
+  <url>
+    <loc>https://hc-sc.github.io/tdu-rph/participant_data/module4/scripts/SSRainbowCake_EpiSummary_ANSWERKEY.html</loc>
+    <lastmod>2026-12-22T18:26:38.107Z</lastmod>
   </url>
 </urlset>
