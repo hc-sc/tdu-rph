@@ -1,0 +1,666 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" lang="en" xml:lang="en"><head>
+
+<meta charset="utf-8">
+<meta name="generator" content="quarto-1.8.26">
+
+<meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+
+<meta name="author" content="(Your name here)">
+<meta name="dcterms.date" content="2026-12-22">
+
+<title>S. S. Rainbow Cake Outbreak Report – R for Public Health</title>
+<style>
+code{white-space: pre-wrap;}
+span.smallcaps{font-variant: small-caps;}
+div.columns{display: flex; gap: min(4vw, 1.5em);}
+div.column{flex: auto; overflow-x: auto;}
+div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+ul.task-list{list-style: none;}
+ul.task-list li input[type="checkbox"] {
+  width: 0.8em;
+  margin: 0 0.8em 0.2em -1em; /* quarto-specific, see https://github.com/quarto-dev/quarto-cli/issues/4556 */ 
+  vertical-align: middle;
+}
+</style>
+
+
+<script src="../../../site_libs/quarto-nav/quarto-nav.js"></script>
+<script src="../../../site_libs/clipboard/clipboard.min.js"></script>
+<script src="../../../site_libs/quarto-search/autocomplete.umd.js"></script>
+<script src="../../../site_libs/quarto-search/fuse.min.js"></script>
+<script src="../../../site_libs/quarto-search/quarto-search.js"></script>
+<meta name="quarto:offset" content="../../../">
+<script src="../../../site_libs/quarto-html/quarto.js" type="module"></script>
+<script src="../../../site_libs/quarto-html/tabsets/tabsets.js" type="module"></script>
+<script src="../../../site_libs/quarto-html/axe/axe-check.js" type="module"></script>
+<script src="../../../site_libs/quarto-html/popper.min.js"></script>
+<script src="../../../site_libs/quarto-html/tippy.umd.min.js"></script>
+<script src="../../../site_libs/quarto-html/anchor.min.js"></script>
+<link href="../../../site_libs/quarto-html/tippy.css" rel="stylesheet">
+<link href="../../../site_libs/quarto-html/quarto-syntax-highlighting-587c61ba64f3a5504c4d52d930310e48.css" rel="stylesheet" id="quarto-text-highlighting-styles">
+<script src="../../../site_libs/bootstrap/bootstrap.min.js"></script>
+<link href="../../../site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
+<link href="../../../site_libs/bootstrap/bootstrap-df2bd1d07bf4883407515dbd16791c74.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
+<script id="quarto-search-options" type="application/json">{
+  "location": "navbar",
+  "copy-button": false,
+  "collapse-after": 3,
+  "panel-placement": "end",
+  "type": "overlay",
+  "limit": 50,
+  "keyboard-shortcut": [
+    "f",
+    "/",
+    "s"
+  ],
+  "show-item-context": false,
+  "language": {
+    "search-no-results-text": "No results",
+    "search-matching-documents-text": "matching documents",
+    "search-copy-link-title": "Copy link to search",
+    "search-hide-matches-text": "Hide additional matches",
+    "search-more-match-text": "more match in this document",
+    "search-more-matches-text": "more matches in this document",
+    "search-clear-button-title": "Clear",
+    "search-text-placeholder": "",
+    "search-detached-cancel-button-title": "Cancel",
+    "search-submit-button-title": "Submit",
+    "search-label": "Search"
+  }
+}</script>
+<link href="../../../site_libs/tabwid-1.1.3/tabwid.css" rel="stylesheet">
+
+<script src="../../../site_libs/tabwid-1.1.3/tabwid.js"></script>
+
+
+
+<link rel="stylesheet" href="../../../temp_styles.css">
+</head>
+
+<body class="nav-fixed quarto-light">
+
+<div id="quarto-search-results"></div>
+  <header id="quarto-header" class="headroom fixed-top">
+    <nav class="navbar navbar-expand-lg " data-bs-theme="dark">
+      <div class="navbar-container container-fluid">
+      <div class="navbar-brand-container mx-auto">
+    <a class="navbar-brand" href="../../../index.html">
+    <span class="navbar-title">R for Public Health</span>
+    </a>
+  </div>
+            <div id="quarto-search" class="" title="Search"></div>
+          <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarCollapse" aria-controls="navbarCollapse" role="menu" aria-expanded="false" aria-label="Toggle navigation" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">
+  <span class="navbar-toggler-icon"></span>
+</button>
+          <div class="collapse navbar-collapse" id="navbarCollapse">
+            <ul class="navbar-nav navbar-nav-scroll me-auto">
+  <li class="nav-item">
+    <a class="nav-link" href="../../../module01.html"> 
+<span class="menu-text">Module 1</span></a>
+  </li>  
+  <li class="nav-item">
+    <a class="nav-link" href="../../../module02.html"> 
+<span class="menu-text">Module 2</span></a>
+  </li>  
+  <li class="nav-item">
+    <a class="nav-link" href="../../../module03.html"> 
+<span class="menu-text">Module 3</span></a>
+  </li>  
+  <li class="nav-item">
+    <a class="nav-link" href="../../../module04.html"> 
+<span class="menu-text">Module 4</span></a>
+  </li>  
+</ul>
+          </div> <!-- /navcollapse -->
+            <div class="quarto-navbar-tools">
+</div>
+      </div> <!-- /container-fluid -->
+    </nav>
+</header>
+<!-- content -->
+<div id="quarto-content" class="quarto-container page-columns page-rows-contents page-layout-article page-navbar">
+<!-- sidebar -->
+<!-- margin-sidebar -->
+    <div id="quarto-margin-sidebar" class="sidebar margin-sidebar">
+        <nav id="TOC" role="doc-toc" class="toc-active">
+    <h2 id="toc-title">On this page</h2>
+   
+  <ul>
+  <li><a href="#introduction" id="toc-introduction" class="nav-link active" data-scroll-target="#introduction">Introduction</a></li>
+  <li><a href="#case-summary" id="toc-case-summary" class="nav-link" data-scroll-target="#case-summary">Case Summary</a></li>
+  <li><a href="#case-symptoms-and-case-definition" id="toc-case-symptoms-and-case-definition" class="nav-link" data-scroll-target="#case-symptoms-and-case-definition">Case Symptoms and case definition</a>
+  <ul>
+  <li><a href="#symptoms-table" id="toc-symptoms-table" class="nav-link" data-scroll-target="#symptoms-table">Symptoms table</a></li>
+  </ul></li>
+  <li><a href="#epidemiologic-curve" id="toc-epidemiologic-curve" class="nav-link" data-scroll-target="#epidemiologic-curve">Epidemiologic curve</a></li>
+  <li><a href="#food-investigation-summary" id="toc-food-investigation-summary" class="nav-link" data-scroll-target="#food-investigation-summary">Food investigation summary</a></li>
+  <li><a href="#recommendations-and-next-steps" id="toc-recommendations-and-next-steps" class="nav-link" data-scroll-target="#recommendations-and-next-steps">Recommendations and next steps</a></li>
+  </ul>
+<div class="quarto-alternate-formats"><h2>Other Formats</h2><ul><li><a href="SSRainbowCake_EpiSummary_ANSWERKEY.docx"><i class="bi bi-file-word"></i>MS Word</a></li></ul></div></nav>
+    </div>
+<!-- main -->
+<main class="content" id="quarto-document-content">
+
+<header id="title-block-header" class="quarto-title-block default">
+<div class="quarto-title">
+<h1 class="title">S. S. Rainbow Cake Outbreak Report</h1>
+</div>
+
+
+
+<div class="quarto-title-meta">
+
+    <div>
+    <div class="quarto-title-meta-heading">Author</div>
+    <div class="quarto-title-meta-contents">
+             <p>(Your name here) </p>
+          </div>
+  </div>
+    
+    <div>
+    <div class="quarto-title-meta-heading">Published</div>
+    <div class="quarto-title-meta-contents">
+      <p class="date">December 22, 2026</p>
+    </div>
+  </div>
+  
+    
+  </div>
+  
+
+
+</header>
+
+
+<section id="introduction" class="level2">
+<h2 class="anchored" data-anchor-id="introduction">Introduction</h2>
+<!-- Let's introduce the situation here with a brief summary of modules 1-4  -->
+<p><em>D.N.P. Cruise Lines</em> has recently emerged as a premier, budget-friendly cruise line that operates out of the port of Halifax, Nova Scotia. Shortly after departing Halifax on February 10th, passengers started reporting with symptoms of illness.</p>
+<p>An epidemiological investigation has been on-going with the assistance of the ship’s crew. The following report outlines the current status of the investigation and any leads that have been identified to date.</p>
+</section>
+<section id="case-summary" class="level2">
+<h2 class="anchored" data-anchor-id="case-summary">Case Summary</h2>
+<!-- Please draft a short summary of cases in this section that includes a breakdown of the following:  -->
+<!-- 1. Total number of cases who have reported to the ship infirmary -->
+<!-- 2. Onset date range of cases  -->
+<!-- 3. Case breakdown by sex -->
+<!-- 4. Case breakdown by age range  -->
+<p>The following table outlines information on the total number of cases reporting to the ship’s infirmary between February 10 and February 14.</p>
+<div class="cell">
+<div class="cell-output-display">
+<div class="tabwid"><style>.cl-d8bad469{}.cl-387e07ca{font-family:'Arial';font-size:10pt;font-weight:bold;font-style:normal;text-decoration:none;color:rgba(255, 255, 255, 1.00);background-color:transparent;}.cl-5bada2b9{font-family:'Arial';font-size:10pt;font-weight:bold;font-style:normal;text-decoration:none;color:rgba(0, 0, 0, 1.00);background-color:transparent;}.cl-f21d2768{font-family:'Arial';font-size:10pt;font-weight:normal;font-style:normal;text-decoration:none;color:rgba(0, 0, 0, 1.00);background-color:transparent;}.cl-58189533{margin:0;text-align:left;border-bottom: 0 solid rgba(0, 0, 0, 1.00);border-top: 0 solid rgba(0, 0, 0, 1.00);border-left: 0 solid rgba(0, 0, 0, 1.00);border-right: 0 solid rgba(0, 0, 0, 1.00);padding-bottom:4pt;padding-top:4pt;padding-left:4pt;padding-right:4pt;line-height: 1.15;background-color:transparent;}.cl-b00e9ef8{margin:0;text-align:center;border-bottom: 0 solid rgba(0, 0, 0, 1.00);border-top: 0 solid rgba(0, 0, 0, 1.00);border-left: 0 solid rgba(0, 0, 0, 1.00);border-right: 0 solid rgba(0, 0, 0, 1.00);padding-bottom:4pt;padding-top:4pt;padding-left:4pt;padding-right:4pt;line-height: 1.15;background-color:transparent;}.cl-a6289403{margin:0;text-align:left;border-bottom: 0 solid rgba(0, 0, 0, 1.00);border-top: 0 solid rgba(0, 0, 0, 1.00);border-left: 0 solid rgba(0, 0, 0, 1.00);border-right: 0 solid rgba(0, 0, 0, 1.00);padding-bottom:4pt;padding-top:4pt;padding-left:20pt;padding-right:4pt;line-height: 1.15;background-color:transparent;}.cl-aff4389e{width:2in;background-color:rgba(125, 125, 125, 1.00);vertical-align: middle;border-bottom: 0 solid rgba(0, 0, 0, 1.00);border-top: 0 solid rgba(0, 0, 0, 1.00);border-left: 0 solid rgba(0, 0, 0, 1.00);border-right: 0 solid rgba(0, 0, 0, 1.00);margin-bottom:0;margin-top:0;margin-left:0;margin-right:0;}.cl-459a1707{width:3in;background-color:rgba(125, 125, 125, 1.00);vertical-align: middle;border-bottom: 0 solid rgba(0, 0, 0, 1.00);border-top: 0 solid rgba(0, 0, 0, 1.00);border-left: 0 solid rgba(0, 0, 0, 1.00);border-right: 0 solid rgba(0, 0, 0, 1.00);margin-bottom:0;margin-top:0;margin-left:0;margin-right:0;}.cl-f76ad852{width:2in;background-color:rgba(239, 239, 239, 1.00);vertical-align: middle;border-bottom: 0 solid rgba(0, 0, 0, 1.00);border-top: 0 solid rgba(0, 0, 0, 1.00);border-left: 0 solid rgba(0, 0, 0, 1.00);border-right: 0 solid rgba(0, 0, 0, 1.00);margin-bottom:0;margin-top:0;margin-left:0;margin-right:0;}.cl-0164128e{width:3in;background-color:rgba(239, 239, 239, 1.00);vertical-align: middle;border-bottom: 0 solid rgba(0, 0, 0, 1.00);border-top: 0 solid rgba(0, 0, 0, 1.00);border-left: 0 solid rgba(0, 0, 0, 1.00);border-right: 0 solid rgba(0, 0, 0, 1.00);margin-bottom:0;margin-top:0;margin-left:0;margin-right:0;}.cl-cd66135e{width:2in;background-color:transparent;vertical-align: middle;border-bottom: 0 solid rgba(0, 0, 0, 1.00);border-top: 0 solid rgba(0, 0, 0, 1.00);border-left: 0 solid rgba(0, 0, 0, 1.00);border-right: 0 solid rgba(0, 0, 0, 1.00);margin-bottom:0;margin-top:0;margin-left:0;margin-right:0;}.cl-12a42836{width:3in;background-color:transparent;vertical-align: middle;border-bottom: 0 solid rgba(0, 0, 0, 1.00);border-top: 0 solid rgba(0, 0, 0, 1.00);border-left: 0 solid rgba(0, 0, 0, 1.00);border-right: 0 solid rgba(0, 0, 0, 1.00);margin-bottom:0;margin-top:0;margin-left:0;margin-right:0;}.cl-9eac2439{width:2in;background-color:rgba(211, 211, 211, 1.00);vertical-align: middle;border-bottom: 0 solid rgba(0, 0, 0, 1.00);border-top: 0 solid rgba(0, 0, 0, 1.00);border-left: 0 solid rgba(0, 0, 0, 1.00);border-right: 0 solid rgba(0, 0, 0, 1.00);margin-bottom:0;margin-top:0;margin-left:0;margin-right:0;}.cl-98ac571e{width:3in;background-color:rgba(211, 211, 211, 1.00);vertical-align: middle;border-bottom: 0 solid rgba(0, 0, 0, 1.00);border-top: 0 solid rgba(0, 0, 0, 1.00);border-left: 0 solid rgba(0, 0, 0, 1.00);border-right: 0 solid rgba(0, 0, 0, 1.00);margin-bottom:0;margin-top:0;margin-left:0;margin-right:0;}</style><table data-quarto-disable-processing="true" class="cl-d8bad469"><thead><tr style="overflow-wrap:break-word;"><th class="cl-aff4389e"><p class="cl-58189533"><span class="cl-387e07ca">Case Characteristic</span></p></th><th class="cl-459a1707"><p class="cl-b00e9ef8"><span class="cl-387e07ca">Summary</span></p></th></tr></thead><tbody><tr style="overflow-wrap:break-word;"><td class="cl-f76ad852"><p class="cl-58189533"><span class="cl-5bada2b9">Total Cases</span></p></td><td class="cl-0164128e"><p class="cl-b00e9ef8"><span class="cl-f21d2768">69</span></p></td></tr><tr style="overflow-wrap:break-word;"><td class="cl-cd66135e"><p class="cl-58189533"><span class="cl-5bada2b9">Onset Date Range</span></p></td><td class="cl-12a42836"><p class="cl-b00e9ef8"><span class="cl-f21d2768">2025-02-10 to 2025-02-14</span></p></td></tr><tr style="overflow-wrap:break-word;"><td class="cl-f76ad852"><p class="cl-58189533"><span class="cl-5bada2b9">Sex Distribution</span></p></td><td class="cl-0164128e"><p class="cl-b00e9ef8"><span class="cl-f21d2768">Female: 0.58 | Male: 0.42</span></p></td></tr><tr style="overflow-wrap:break-word;"><td colspan="2" class="cl-9eac2439"><p class="cl-58189533"><span class="cl-5bada2b9">Age Distribution</span></p></td></tr><tr style="overflow-wrap:break-word;"><td class="cl-f76ad852"><p class="cl-a6289403"><span class="cl-f21d2768">0-10</span></p></td><td class="cl-0164128e"><p class="cl-b00e9ef8"><span class="cl-f21d2768">0 (0)</span></p></td></tr><tr style="overflow-wrap:break-word;"><td class="cl-cd66135e"><p class="cl-a6289403"><span class="cl-f21d2768">11-20</span></p></td><td class="cl-12a42836"><p class="cl-b00e9ef8"><span class="cl-f21d2768">2 (0.03)</span></p></td></tr><tr style="overflow-wrap:break-word;"><td class="cl-f76ad852"><p class="cl-a6289403"><span class="cl-f21d2768">21-30</span></p></td><td class="cl-0164128e"><p class="cl-b00e9ef8"><span class="cl-f21d2768">4 (0.06)</span></p></td></tr><tr style="overflow-wrap:break-word;"><td class="cl-cd66135e"><p class="cl-a6289403"><span class="cl-f21d2768">31-40</span></p></td><td class="cl-12a42836"><p class="cl-b00e9ef8"><span class="cl-f21d2768">16 (0.23)</span></p></td></tr><tr style="overflow-wrap:break-word;"><td class="cl-f76ad852"><p class="cl-a6289403"><span class="cl-f21d2768">41-50</span></p></td><td class="cl-0164128e"><p class="cl-b00e9ef8"><span class="cl-f21d2768">17 (0.25)</span></p></td></tr><tr style="overflow-wrap:break-word;"><td class="cl-cd66135e"><p class="cl-a6289403"><span class="cl-f21d2768">51-60</span></p></td><td class="cl-12a42836"><p class="cl-b00e9ef8"><span class="cl-f21d2768">12 (0.17)</span></p></td></tr><tr style="overflow-wrap:break-word;"><td class="cl-f76ad852"><p class="cl-a6289403"><span class="cl-f21d2768">61-70</span></p></td><td class="cl-0164128e"><p class="cl-b00e9ef8"><span class="cl-f21d2768">8 (0.12)</span></p></td></tr><tr style="overflow-wrap:break-word;"><td class="cl-cd66135e"><p class="cl-a6289403"><span class="cl-f21d2768">71-80</span></p></td><td class="cl-12a42836"><p class="cl-b00e9ef8"><span class="cl-f21d2768">8 (0.12)</span></p></td></tr><tr style="overflow-wrap:break-word;"><td class="cl-f76ad852"><p class="cl-a6289403"><span class="cl-f21d2768">81-90</span></p></td><td class="cl-0164128e"><p class="cl-b00e9ef8"><span class="cl-f21d2768">2 (0.03)</span></p></td></tr><tr style="overflow-wrap:break-word;"><td class="cl-cd66135e"><p class="cl-a6289403"><span class="cl-f21d2768">Over 90</span></p></td><td class="cl-12a42836"><p class="cl-b00e9ef8"><span class="cl-f21d2768">0 (0)</span></p></td></tr></tbody></table></div>
+</div>
+</div>
+</section>
+<section id="case-symptoms-and-case-definition" class="level2">
+<h2 class="anchored" data-anchor-id="case-symptoms-and-case-definition">Case Symptoms and case definition</h2>
+<!-- Please describe symptoms being experienced by cases, and provide the case definition for both cases reporting **general illness** and those reporting more **serious illness**.  -->
+<!-- Provide a short statement about the concerns surrounding the **serious illness** cases and some examples of infectious disease that may cause them. -->
+<!-- Please provide total number of cases who meet each of the two case definitions either in tabular or text format. -->
+<ol type="1">
+<li><em>General Illness</em> case definition: any passenger on board the <em>S.S. Rainbow Cake</em> experiencing symptoms related to <em>abdominal pain and/or general malaise</em> between the dates of February 10-14.<br>
+</li>
+<li><em>Serious Illness</em> case definition: any passenger on board the <em>S.S. Rainbow Cake experiencing symptoms including fever and bloody stool</em> between the dates of February 10-14.</li>
+</ol>
+<!-- Noting that we can get these numbers by simply adding up the general and serious cases from the symptoms_manifest dataset we loaded already -->
+<p>Total number of cases matching <em>general illness</em> case definition: <strong>69</strong></p>
+<p>Total number of cases matching <em>serious illness</em> case definition: <strong>38</strong></p>
+<!-- Let's go ahead and subsection this to add an extra table of symptoms: -->
+<section id="symptoms-table" class="level3">
+<h3 class="anchored" data-anchor-id="symptoms-table">Symptoms table</h3>
+<p>The distribution of symptoms among cases is as follows:</p>
+<div class="cell">
+<div class="cell-output-display">
+<div class="tabwid"><style>.cl-d8bad469{}.cl-31e46462{font-family:'Arial';font-size:11pt;font-weight:bold;font-style:normal;text-decoration:none;color:rgba(0, 0, 0, 1.00);background-color:transparent;}.cl-9f1c1ce9{font-family:'Arial';font-size:11pt;font-weight:normal;font-style:normal;text-decoration:none;color:rgba(0, 0, 0, 1.00);background-color:transparent;}.cl-0f1762d3{margin:0;text-align:left;border-bottom: 0 solid rgba(0, 0, 0, 1.00);border-top: 0 solid rgba(0, 0, 0, 1.00);border-left: 0 solid rgba(0, 0, 0, 1.00);border-right: 0 solid rgba(0, 0, 0, 1.00);padding-bottom:5pt;padding-top:5pt;padding-left:5pt;padding-right:5pt;line-height: 1.15;background-color:transparent;}.cl-23f6e2f7{margin:0;text-align:right;border-bottom: 0 solid rgba(0, 0, 0, 1.00);border-top: 0 solid rgba(0, 0, 0, 1.00);border-left: 0 solid rgba(0, 0, 0, 1.00);border-right: 0 solid rgba(0, 0, 0, 1.00);padding-bottom:5pt;padding-top:5pt;padding-left:5pt;padding-right:5pt;line-height: 1.15;background-color:transparent;}.cl-8778da33{width:0.75in;background-color:rgba(207, 207, 207, 1.00);vertical-align: middle;border-bottom: 0 solid rgba(0, 0, 0, 1.00);border-top: 0 solid rgba(0, 0, 0, 1.00);border-left: 0 solid rgba(0, 0, 0, 1.00);border-right: 0 solid rgba(0, 0, 0, 1.00);margin-bottom:0;margin-top:0;margin-left:0;margin-right:0;}.cl-5f49bb43{width:0.75in;background-color:rgba(207, 207, 207, 1.00);vertical-align: middle;border-bottom: 0 solid rgba(0, 0, 0, 1.00);border-top: 0 solid rgba(0, 0, 0, 1.00);border-left: 0 solid rgba(0, 0, 0, 1.00);border-right: 0 solid rgba(0, 0, 0, 1.00);margin-bottom:0;margin-top:0;margin-left:0;margin-right:0;}.cl-871bcaa4{width:0.75in;background-color:rgba(239, 239, 239, 1.00);vertical-align: middle;border-bottom: 0 solid rgba(0, 0, 0, 1.00);border-top: 0 solid rgba(0, 0, 0, 1.00);border-left: 0 solid rgba(0, 0, 0, 1.00);border-right: 0 solid rgba(0, 0, 0, 1.00);margin-bottom:0;margin-top:0;margin-left:0;margin-right:0;}.cl-b1f75cf9{width:0.75in;background-color:rgba(239, 239, 239, 1.00);vertical-align: middle;border-bottom: 0 solid rgba(0, 0, 0, 1.00);border-top: 0 solid rgba(0, 0, 0, 1.00);border-left: 0 solid rgba(0, 0, 0, 1.00);border-right: 0 solid rgba(0, 0, 0, 1.00);margin-bottom:0;margin-top:0;margin-left:0;margin-right:0;}.cl-1c23095b{width:0.75in;background-color:transparent;vertical-align: middle;border-bottom: 0 solid rgba(0, 0, 0, 1.00);border-top: 0 solid rgba(0, 0, 0, 1.00);border-left: 0 solid rgba(0, 0, 0, 1.00);border-right: 0 solid rgba(0, 0, 0, 1.00);margin-bottom:0;margin-top:0;margin-left:0;margin-right:0;}.cl-a18b2e34{width:0.75in;background-color:transparent;vertical-align: middle;border-bottom: 0 solid rgba(0, 0, 0, 1.00);border-top: 0 solid rgba(0, 0, 0, 1.00);border-left: 0 solid rgba(0, 0, 0, 1.00);border-right: 0 solid rgba(0, 0, 0, 1.00);margin-bottom:0;margin-top:0;margin-left:0;margin-right:0;}</style><table data-quarto-disable-processing="true" class="cl-d8bad469"><thead><tr style="overflow-wrap:break-word;"><th class="cl-8778da33"><p class="cl-0f1762d3"><span class="cl-31e46462">Symptom</span></p></th><th class="cl-5f49bb43"><p class="cl-23f6e2f7"><span class="cl-31e46462">n</span></p></th></tr></thead><tbody><tr style="overflow-wrap:break-word;"><td class="cl-871bcaa4"><p class="cl-0f1762d3"><span class="cl-9f1c1ce9">vomiting</span></p></td><td class="cl-b1f75cf9"><p class="cl-23f6e2f7"><span class="cl-9f1c1ce9">56</span></p></td></tr><tr style="overflow-wrap:break-word;"><td class="cl-1c23095b"><p class="cl-0f1762d3"><span class="cl-9f1c1ce9">diarrhea</span></p></td><td class="cl-a18b2e34"><p class="cl-23f6e2f7"><span class="cl-9f1c1ce9">66</span></p></td></tr><tr style="overflow-wrap:break-word;"><td class="cl-871bcaa4"><p class="cl-0f1762d3"><span class="cl-9f1c1ce9">headache</span></p></td><td class="cl-b1f75cf9"><p class="cl-23f6e2f7"><span class="cl-9f1c1ce9">54</span></p></td></tr><tr style="overflow-wrap:break-word;"><td class="cl-1c23095b"><p class="cl-0f1762d3"><span class="cl-9f1c1ce9">bloody.stool</span></p></td><td class="cl-a18b2e34"><p class="cl-23f6e2f7"><span class="cl-9f1c1ce9">31</span></p></td></tr><tr style="overflow-wrap:break-word;"><td class="cl-871bcaa4"><p class="cl-0f1762d3"><span class="cl-9f1c1ce9">fever</span></p></td><td class="cl-b1f75cf9"><p class="cl-23f6e2f7"><span class="cl-9f1c1ce9">38</span></p></td></tr></tbody></table></div>
+</div>
+</div>
+</section>
+</section>
+<section id="epidemiologic-curve" class="level2">
+<h2 class="anchored" data-anchor-id="epidemiologic-curve">Epidemiologic curve</h2>
+<!-- Please embed your epidemiological curve of *serious illnesses* from Module 3 here, by including the code in the r-chunk below. We have included an extract of the symptoms_manifest dataset in the `participant_data/module4` folder for you to use.  -->
+<!-- (Note: Normally, we would make several edits to the curve to have it look more like a proper epi-curve. For the purposes of this exercise though, replicating the code exactly how we did it in Module 3 is sufficient. If you'd like to challenge yourself, however, please feel free to modify the curve how you see fit.) -->
+<div class="cell">
+<div class="cell-output-display">
+<div>
+<figure class="figure">
+<p><img src="SSRainbowCake_EpiSummary_ANSWERKEY_files/figure-html/unnamed-chunk-3-1.png" class="img-fluid figure-img" width="768"></p>
+</figure>
+</div>
+</div>
+</div>
+<!-- Provide a brief interpretation of the epidemiologic curve. In your interpretation, include why the curve appears to indicate a point-source outbreak, and provide additional details from your summaries including the **boarding dates** and **membership status** of passengers experiencing **serious symptom outcomes**.  -->
+<p>The chart shows that the number of cases experiencing serious illness peaked on <strong>Febuary 12</strong>. Notably, all serious illness cases boarded the vessel on February 9th, 2025. Given the distribution of cases and obvious peak, as well as the common symptoms experienced by cases, a common-source, foodborne outbreak is suspected to have originated aboard the vessel.</p>
+<p>All serious cases reported fever and bloody diarrhea as symptoms. No deaths have occured. No obvious differences related to sex or age. Data after Febuary 14 are currently unavailable.</p>
+</section>
+<section id="food-investigation-summary" class="level2">
+<h2 class="anchored" data-anchor-id="food-investigation-summary">Food investigation summary</h2>
+<!-- Provide a brief description about the information you have received regarding the meal services provided on February 9th.  -->
+<!-- Include the table of attack rates for general and serious illness outcomes for each menu item.  -->
+<!-- Indicate which menu items appear to be the most risky for causing illnesses aboard the ship. -->
+<p>According to the table below, the food item with the highest attack rate was <strong>Deviled Eggs</strong>, with an attack rate of over 50% among both general and serious cases. No food testing has yet been completed, and laboratory confirmation is unavailable. However, egg products such as mayonnaise that are used in the making of deviled eggs are common vehicles for bacterial contamination with agents including (but not limited to) <em>Salmonella</em>.</p>
+<div class="cell">
+<div class="cell-output-display">
+<div class="tabwid"><style>.cl-d8bad469{}.cl-9f1c1ce9{font-family:'Arial';font-size:11pt;font-weight:normal;font-style:normal;text-decoration:none;color:rgba(0, 0, 0, 1.00);background-color:transparent;}.cl-0f1762d3{margin:0;text-align:left;border-bottom: 0 solid rgba(0, 0, 0, 1.00);border-top: 0 solid rgba(0, 0, 0, 1.00);border-left: 0 solid rgba(0, 0, 0, 1.00);border-right: 0 solid rgba(0, 0, 0, 1.00);padding-bottom:5pt;padding-top:5pt;padding-left:5pt;padding-right:5pt;line-height: 1.15;background-color:transparent;}.cl-23f6e2f7{margin:0;text-align:right;border-bottom: 0 solid rgba(0, 0, 0, 1.00);border-top: 0 solid rgba(0, 0, 0, 1.00);border-left: 0 solid rgba(0, 0, 0, 1.00);border-right: 0 solid rgba(0, 0, 0, 1.00);padding-bottom:5pt;padding-top:5pt;padding-left:5pt;padding-right:5pt;line-height: 1.15;background-color:transparent;}.cl-150da73b{width:0.75in;background-color:transparent;vertical-align: middle;border-bottom: 1.5pt solid rgba(102, 102, 102, 1.00);border-top: 1.5pt solid rgba(102, 102, 102, 1.00);border-left: 0 solid rgba(0, 0, 0, 1.00);border-right: 0 solid rgba(0, 0, 0, 1.00);margin-bottom:0;margin-top:0;margin-left:0;margin-right:0;}.cl-8e0ee45a{width:0.75in;background-color:transparent;vertical-align: middle;border-bottom: 1.5pt solid rgba(102, 102, 102, 1.00);border-top: 1.5pt solid rgba(102, 102, 102, 1.00);border-left: 0 solid rgba(0, 0, 0, 1.00);border-right: 0 solid rgba(0, 0, 0, 1.00);margin-bottom:0;margin-top:0;margin-left:0;margin-right:0;}.cl-1c23095b{width:0.75in;background-color:transparent;vertical-align: middle;border-bottom: 0 solid rgba(0, 0, 0, 1.00);border-top: 0 solid rgba(0, 0, 0, 1.00);border-left: 0 solid rgba(0, 0, 0, 1.00);border-right: 0 solid rgba(0, 0, 0, 1.00);margin-bottom:0;margin-top:0;margin-left:0;margin-right:0;}.cl-a18b2e34{width:0.75in;background-color:transparent;vertical-align: middle;border-bottom: 0 solid rgba(0, 0, 0, 1.00);border-top: 0 solid rgba(0, 0, 0, 1.00);border-left: 0 solid rgba(0, 0, 0, 1.00);border-right: 0 solid rgba(0, 0, 0, 1.00);margin-bottom:0;margin-top:0;margin-left:0;margin-right:0;}.cl-45102fc2{width:0.75in;background-color:transparent;vertical-align: middle;border-bottom: 1.5pt solid rgba(102, 102, 102, 1.00);border-top: 0 solid rgba(0, 0, 0, 1.00);border-left: 0 solid rgba(0, 0, 0, 1.00);border-right: 0 solid rgba(0, 0, 0, 1.00);margin-bottom:0;margin-top:0;margin-left:0;margin-right:0;}.cl-c9ec629b{width:0.75in;background-color:transparent;vertical-align: middle;border-bottom: 1.5pt solid rgba(102, 102, 102, 1.00);border-top: 0 solid rgba(0, 0, 0, 1.00);border-left: 0 solid rgba(0, 0, 0, 1.00);border-right: 0 solid rgba(0, 0, 0, 1.00);margin-bottom:0;margin-top:0;margin-left:0;margin-right:0;}</style><table data-quarto-disable-processing="true" class="cl-d8bad469"><thead><tr style="overflow-wrap:break-word;"><th class="cl-150da73b"><p class="cl-0f1762d3"><span class="cl-9f1c1ce9">Menu Item</span></p></th><th class="cl-8e0ee45a"><p class="cl-23f6e2f7"><span class="cl-9f1c1ce9">Exposed</span></p></th><th class="cl-8e0ee45a"><p class="cl-23f6e2f7"><span class="cl-9f1c1ce9">General.Illness</span></p></th><th class="cl-8e0ee45a"><p class="cl-23f6e2f7"><span class="cl-9f1c1ce9">Serious.Illness</span></p></th><th class="cl-8e0ee45a"><p class="cl-23f6e2f7"><span class="cl-9f1c1ce9">Attack Rate % (General illness)</span></p></th><th class="cl-8e0ee45a"><p class="cl-23f6e2f7"><span class="cl-9f1c1ce9">Attack Rate % (Serious illness)</span></p></th></tr></thead><tbody><tr style="overflow-wrap:break-word;"><td class="cl-1c23095b"><p class="cl-0f1762d3"><span class="cl-9f1c1ce9">Chocolate Lava Cake</span></p></td><td class="cl-a18b2e34"><p class="cl-23f6e2f7"><span class="cl-9f1c1ce9">238</span></p></td><td class="cl-a18b2e34"><p class="cl-23f6e2f7"><span class="cl-9f1c1ce9">37</span></p></td><td class="cl-a18b2e34"><p class="cl-23f6e2f7"><span class="cl-9f1c1ce9">24</span></p></td><td class="cl-a18b2e34"><p class="cl-23f6e2f7"><span class="cl-9f1c1ce9">16%</span></p></td><td class="cl-a18b2e34"><p class="cl-23f6e2f7"><span class="cl-9f1c1ce9">10%</span></p></td></tr><tr style="overflow-wrap:break-word;"><td class="cl-1c23095b"><p class="cl-0f1762d3"><span class="cl-9f1c1ce9">Caesar Salad</span></p></td><td class="cl-a18b2e34"><p class="cl-23f6e2f7"><span class="cl-9f1c1ce9">142</span></p></td><td class="cl-a18b2e34"><p class="cl-23f6e2f7"><span class="cl-9f1c1ce9">35</span></p></td><td class="cl-a18b2e34"><p class="cl-23f6e2f7"><span class="cl-9f1c1ce9">21</span></p></td><td class="cl-a18b2e34"><p class="cl-23f6e2f7"><span class="cl-9f1c1ce9">25%</span></p></td><td class="cl-a18b2e34"><p class="cl-23f6e2f7"><span class="cl-9f1c1ce9">15%</span></p></td></tr><tr style="overflow-wrap:break-word;"><td class="cl-1c23095b"><p class="cl-0f1762d3"><span class="cl-9f1c1ce9">Deviled Eggs</span></p></td><td class="cl-a18b2e34"><p class="cl-23f6e2f7"><span class="cl-9f1c1ce9">68</span></p></td><td class="cl-a18b2e34"><p class="cl-23f6e2f7"><span class="cl-9f1c1ce9">40</span></p></td><td class="cl-a18b2e34"><p class="cl-23f6e2f7"><span class="cl-9f1c1ce9">38</span></p></td><td class="cl-a18b2e34"><p class="cl-23f6e2f7"><span class="cl-9f1c1ce9">59%</span></p></td><td class="cl-a18b2e34"><p class="cl-23f6e2f7"><span class="cl-9f1c1ce9">56%</span></p></td></tr><tr style="overflow-wrap:break-word;"><td class="cl-1c23095b"><p class="cl-0f1762d3"><span class="cl-9f1c1ce9">Fancy Chicken Breast</span></p></td><td class="cl-a18b2e34"><p class="cl-23f6e2f7"><span class="cl-9f1c1ce9">136</span></p></td><td class="cl-a18b2e34"><p class="cl-23f6e2f7"><span class="cl-9f1c1ce9">18</span></p></td><td class="cl-a18b2e34"><p class="cl-23f6e2f7"><span class="cl-9f1c1ce9">14</span></p></td><td class="cl-a18b2e34"><p class="cl-23f6e2f7"><span class="cl-9f1c1ce9">13%</span></p></td><td class="cl-a18b2e34"><p class="cl-23f6e2f7"><span class="cl-9f1c1ce9">10%</span></p></td></tr><tr style="overflow-wrap:break-word;"><td class="cl-1c23095b"><p class="cl-0f1762d3"><span class="cl-9f1c1ce9">Green Salad</span></p></td><td class="cl-a18b2e34"><p class="cl-23f6e2f7"><span class="cl-9f1c1ce9">121</span></p></td><td class="cl-a18b2e34"><p class="cl-23f6e2f7"><span class="cl-9f1c1ce9">21</span></p></td><td class="cl-a18b2e34"><p class="cl-23f6e2f7"><span class="cl-9f1c1ce9">15</span></p></td><td class="cl-a18b2e34"><p class="cl-23f6e2f7"><span class="cl-9f1c1ce9">17%</span></p></td><td class="cl-a18b2e34"><p class="cl-23f6e2f7"><span class="cl-9f1c1ce9">12%</span></p></td></tr><tr style="overflow-wrap:break-word;"><td class="cl-1c23095b"><p class="cl-0f1762d3"><span class="cl-9f1c1ce9">New York Cheesecake</span></p></td><td class="cl-a18b2e34"><p class="cl-23f6e2f7"><span class="cl-9f1c1ce9">136</span></p></td><td class="cl-a18b2e34"><p class="cl-23f6e2f7"><span class="cl-9f1c1ce9">27</span></p></td><td class="cl-a18b2e34"><p class="cl-23f6e2f7"><span class="cl-9f1c1ce9">20</span></p></td><td class="cl-a18b2e34"><p class="cl-23f6e2f7"><span class="cl-9f1c1ce9">20%</span></p></td><td class="cl-a18b2e34"><p class="cl-23f6e2f7"><span class="cl-9f1c1ce9">15%</span></p></td></tr><tr style="overflow-wrap:break-word;"><td class="cl-1c23095b"><p class="cl-0f1762d3"><span class="cl-9f1c1ce9">Raw Oysters</span></p></td><td class="cl-a18b2e34"><p class="cl-23f6e2f7"><span class="cl-9f1c1ce9">40</span></p></td><td class="cl-a18b2e34"><p class="cl-23f6e2f7"><span class="cl-9f1c1ce9">15</span></p></td><td class="cl-a18b2e34"><p class="cl-23f6e2f7"><span class="cl-9f1c1ce9">9</span></p></td><td class="cl-a18b2e34"><p class="cl-23f6e2f7"><span class="cl-9f1c1ce9">38%</span></p></td><td class="cl-a18b2e34"><p class="cl-23f6e2f7"><span class="cl-9f1c1ce9">22%</span></p></td></tr><tr style="overflow-wrap:break-word;"><td class="cl-1c23095b"><p class="cl-0f1762d3"><span class="cl-9f1c1ce9">Poached Salmon</span></p></td><td class="cl-a18b2e34"><p class="cl-23f6e2f7"><span class="cl-9f1c1ce9">115</span></p></td><td class="cl-a18b2e34"><p class="cl-23f6e2f7"><span class="cl-9f1c1ce9">12</span></p></td><td class="cl-a18b2e34"><p class="cl-23f6e2f7"><span class="cl-9f1c1ce9">7</span></p></td><td class="cl-a18b2e34"><p class="cl-23f6e2f7"><span class="cl-9f1c1ce9">10%</span></p></td><td class="cl-a18b2e34"><p class="cl-23f6e2f7"><span class="cl-9f1c1ce9">6%</span></p></td></tr><tr style="overflow-wrap:break-word;"><td class="cl-1c23095b"><p class="cl-0f1762d3"><span class="cl-9f1c1ce9">Pasta Primavera</span></p></td><td class="cl-a18b2e34"><p class="cl-23f6e2f7"><span class="cl-9f1c1ce9">123</span></p></td><td class="cl-a18b2e34"><p class="cl-23f6e2f7"><span class="cl-9f1c1ce9">19</span></p></td><td class="cl-a18b2e34"><p class="cl-23f6e2f7"><span class="cl-9f1c1ce9">13</span></p></td><td class="cl-a18b2e34"><p class="cl-23f6e2f7"><span class="cl-9f1c1ce9">15%</span></p></td><td class="cl-a18b2e34"><p class="cl-23f6e2f7"><span class="cl-9f1c1ce9">11%</span></p></td></tr><tr style="overflow-wrap:break-word;"><td class="cl-1c23095b"><p class="cl-0f1762d3"><span class="cl-9f1c1ce9">Shrimp Cocktail</span></p></td><td class="cl-a18b2e34"><p class="cl-23f6e2f7"><span class="cl-9f1c1ce9">63</span></p></td><td class="cl-a18b2e34"><p class="cl-23f6e2f7"><span class="cl-9f1c1ce9">14</span></p></td><td class="cl-a18b2e34"><p class="cl-23f6e2f7"><span class="cl-9f1c1ce9">10</span></p></td><td class="cl-a18b2e34"><p class="cl-23f6e2f7"><span class="cl-9f1c1ce9">22%</span></p></td><td class="cl-a18b2e34"><p class="cl-23f6e2f7"><span class="cl-9f1c1ce9">16%</span></p></td></tr><tr style="overflow-wrap:break-word;"><td class="cl-1c23095b"><p class="cl-0f1762d3"><span class="cl-9f1c1ce9">Sirloin Steak</span></p></td><td class="cl-a18b2e34"><p class="cl-23f6e2f7"><span class="cl-9f1c1ce9">157</span></p></td><td class="cl-a18b2e34"><p class="cl-23f6e2f7"><span class="cl-9f1c1ce9">20</span></p></td><td class="cl-a18b2e34"><p class="cl-23f6e2f7"><span class="cl-9f1c1ce9">13</span></p></td><td class="cl-a18b2e34"><p class="cl-23f6e2f7"><span class="cl-9f1c1ce9">13%</span></p></td><td class="cl-a18b2e34"><p class="cl-23f6e2f7"><span class="cl-9f1c1ce9">8%</span></p></td></tr><tr style="overflow-wrap:break-word;"><td class="cl-45102fc2"><p class="cl-0f1762d3"><span class="cl-9f1c1ce9">Vanilla Ice Cream</span></p></td><td class="cl-c9ec629b"><p class="cl-23f6e2f7"><span class="cl-9f1c1ce9">140</span></p></td><td class="cl-c9ec629b"><p class="cl-23f6e2f7"><span class="cl-9f1c1ce9">34</span></p></td><td class="cl-c9ec629b"><p class="cl-23f6e2f7"><span class="cl-9f1c1ce9">24</span></p></td><td class="cl-c9ec629b"><p class="cl-23f6e2f7"><span class="cl-9f1c1ce9">24%</span></p></td><td class="cl-c9ec629b"><p class="cl-23f6e2f7"><span class="cl-9f1c1ce9">17%</span></p></td></tr></tbody></table></div>
+</div>
+</div>
+</section>
+<section id="recommendations-and-next-steps" class="level2">
+<h2 class="anchored" data-anchor-id="recommendations-and-next-steps">Recommendations and next steps</h2>
+<!-- Using your best epidemiological skills, provide any recommendations you can to the captain of the ship, and outline any next-steps that you would undertake at this point in the cruise.  -->
+<!-- Indicate any additional questions or concerns that you have about the epidemiologic investigation so far, and highlight any missing information.  -->
+<p>The <em>S. S. Rainbow Cake</em> appears to have recently experienced an outbreak of foodborne gastroenteritis. Laboratory confirmation will be required for confirmation, but the epidemiological evidence currently points to exposure to contaminated <strong>deviled eggs</strong>.</p>
+<p>Any remaining food products used in the production of deviled eggs should be removed from distribution for consumption, and samples should be kept for laboratory testing and confirmation. The ships kitchens and food preparation areas will need to undergo a full audit to ensure safe food handling practices are being followed.</p>
+<p>All passengers and crew aboard the <strong>S.S. Rainbow Cake</strong> should be notified, and any who believed that they have been exposed to the dining services on Feb 9th should self-report to the ship infirmary for a check-up. Passengers experiencing any symptoms related to gastrointestinal upset, headache, chills, or general malaise should consult medical attention if they have not already done so.</p>
+
+
+</section>
+
+</main> <!-- /main -->
+<script id="quarto-html-after-body" type="application/javascript">
+  window.document.addEventListener("DOMContentLoaded", function (event) {
+    const icon = "";
+    const anchorJS = new window.AnchorJS();
+    anchorJS.options = {
+      placement: 'right',
+      icon: icon
+    };
+    anchorJS.add('.anchored');
+    const isCodeAnnotation = (el) => {
+      for (const clz of el.classList) {
+        if (clz.startsWith('code-annotation-')) {                     
+          return true;
+        }
+      }
+      return false;
+    }
+    const onCopySuccess = function(e) {
+      // button target
+      const button = e.trigger;
+      // don't keep focus
+      button.blur();
+      // flash "checked"
+      button.classList.add('code-copy-button-checked');
+      var currentTitle = button.getAttribute("title");
+      button.setAttribute("title", "Copied!");
+      let tooltip;
+      if (window.bootstrap) {
+        button.setAttribute("data-bs-toggle", "tooltip");
+        button.setAttribute("data-bs-placement", "left");
+        button.setAttribute("data-bs-title", "Copied!");
+        tooltip = new bootstrap.Tooltip(button, 
+          { trigger: "manual", 
+            customClass: "code-copy-button-tooltip",
+            offset: [0, -8]});
+        tooltip.show();    
+      }
+      setTimeout(function() {
+        if (tooltip) {
+          tooltip.hide();
+          button.removeAttribute("data-bs-title");
+          button.removeAttribute("data-bs-toggle");
+          button.removeAttribute("data-bs-placement");
+        }
+        button.setAttribute("title", currentTitle);
+        button.classList.remove('code-copy-button-checked');
+      }, 1000);
+      // clear code selection
+      e.clearSelection();
+    }
+    const getTextToCopy = function(trigger) {
+      const outerScaffold = trigger.parentElement.cloneNode(true);
+      const codeEl = outerScaffold.querySelector('code');
+      for (const childEl of codeEl.children) {
+        if (isCodeAnnotation(childEl)) {
+          childEl.remove();
+        }
+      }
+      return codeEl.innerText;
+    }
+    const clipboard = new window.ClipboardJS('.code-copy-button:not([data-in-quarto-modal])', {
+      text: getTextToCopy
+    });
+    clipboard.on('success', onCopySuccess);
+    if (window.document.getElementById('quarto-embedded-source-code-modal')) {
+      const clipboardModal = new window.ClipboardJS('.code-copy-button[data-in-quarto-modal]', {
+        text: getTextToCopy,
+        container: window.document.getElementById('quarto-embedded-source-code-modal')
+      });
+      clipboardModal.on('success', onCopySuccess);
+    }
+      var localhostRegex = new RegExp(/^(?:http|https):\/\/localhost\:?[0-9]*\//);
+      var mailtoRegex = new RegExp(/^mailto:/);
+        var filterRegex = new RegExp("https:\/\/hc-sc\.github\.io\/tdu-rph\/");
+      var isInternal = (href) => {
+          return filterRegex.test(href) || localhostRegex.test(href) || mailtoRegex.test(href);
+      }
+      // Inspect non-navigation links and adorn them if external
+     var links = window.document.querySelectorAll('a[href]:not(.nav-link):not(.navbar-brand):not(.toc-action):not(.sidebar-link):not(.sidebar-item-toggle):not(.pagination-link):not(.no-external):not([aria-hidden]):not(.dropdown-item):not(.quarto-navigation-tool):not(.about-link)');
+      for (var i=0; i<links.length; i++) {
+        const link = links[i];
+        if (!isInternal(link.href)) {
+          // undo the damage that might have been done by quarto-nav.js in the case of
+          // links that we want to consider external
+          if (link.dataset.originalHref !== undefined) {
+            link.href = link.dataset.originalHref;
+          }
+        }
+      }
+    function tippyHover(el, contentFn, onTriggerFn, onUntriggerFn) {
+      const config = {
+        allowHTML: true,
+        maxWidth: 500,
+        delay: 100,
+        arrow: false,
+        appendTo: function(el) {
+            return el.parentElement;
+        },
+        interactive: true,
+        interactiveBorder: 10,
+        theme: 'quarto',
+        placement: 'bottom-start',
+      };
+      if (contentFn) {
+        config.content = contentFn;
+      }
+      if (onTriggerFn) {
+        config.onTrigger = onTriggerFn;
+      }
+      if (onUntriggerFn) {
+        config.onUntrigger = onUntriggerFn;
+      }
+      window.tippy(el, config); 
+    }
+    const noterefs = window.document.querySelectorAll('a[role="doc-noteref"]');
+    for (var i=0; i<noterefs.length; i++) {
+      const ref = noterefs[i];
+      tippyHover(ref, function() {
+        // use id or data attribute instead here
+        let href = ref.getAttribute('data-footnote-href') || ref.getAttribute('href');
+        try { href = new URL(href).hash; } catch {}
+        const id = href.replace(/^#\/?/, "");
+        const note = window.document.getElementById(id);
+        if (note) {
+          return note.innerHTML;
+        } else {
+          return "";
+        }
+      });
+    }
+    const xrefs = window.document.querySelectorAll('a.quarto-xref');
+    const processXRef = (id, note) => {
+      // Strip column container classes
+      const stripColumnClz = (el) => {
+        el.classList.remove("page-full", "page-columns");
+        if (el.children) {
+          for (const child of el.children) {
+            stripColumnClz(child);
+          }
+        }
+      }
+      stripColumnClz(note)
+      if (id === null || id.startsWith('sec-')) {
+        // Special case sections, only their first couple elements
+        const container = document.createElement("div");
+        if (note.children && note.children.length > 2) {
+          container.appendChild(note.children[0].cloneNode(true));
+          for (let i = 1; i < note.children.length; i++) {
+            const child = note.children[i];
+            if (child.tagName === "P" && child.innerText === "") {
+              continue;
+            } else {
+              container.appendChild(child.cloneNode(true));
+              break;
+            }
+          }
+          if (window.Quarto?.typesetMath) {
+            window.Quarto.typesetMath(container);
+          }
+          return container.innerHTML
+        } else {
+          if (window.Quarto?.typesetMath) {
+            window.Quarto.typesetMath(note);
+          }
+          return note.innerHTML;
+        }
+      } else {
+        // Remove any anchor links if they are present
+        const anchorLink = note.querySelector('a.anchorjs-link');
+        if (anchorLink) {
+          anchorLink.remove();
+        }
+        if (window.Quarto?.typesetMath) {
+          window.Quarto.typesetMath(note);
+        }
+        if (note.classList.contains("callout")) {
+          return note.outerHTML;
+        } else {
+          return note.innerHTML;
+        }
+      }
+    }
+    for (var i=0; i<xrefs.length; i++) {
+      const xref = xrefs[i];
+      tippyHover(xref, undefined, function(instance) {
+        instance.disable();
+        let url = xref.getAttribute('href');
+        let hash = undefined; 
+        if (url.startsWith('#')) {
+          hash = url;
+        } else {
+          try { hash = new URL(url).hash; } catch {}
+        }
+        if (hash) {
+          const id = hash.replace(/^#\/?/, "");
+          const note = window.document.getElementById(id);
+          if (note !== null) {
+            try {
+              const html = processXRef(id, note.cloneNode(true));
+              instance.setContent(html);
+            } finally {
+              instance.enable();
+              instance.show();
+            }
+          } else {
+            // See if we can fetch this
+            fetch(url.split('#')[0])
+            .then(res => res.text())
+            .then(html => {
+              const parser = new DOMParser();
+              const htmlDoc = parser.parseFromString(html, "text/html");
+              const note = htmlDoc.getElementById(id);
+              if (note !== null) {
+                const html = processXRef(id, note);
+                instance.setContent(html);
+              } 
+            }).finally(() => {
+              instance.enable();
+              instance.show();
+            });
+          }
+        } else {
+          // See if we can fetch a full url (with no hash to target)
+          // This is a special case and we should probably do some content thinning / targeting
+          fetch(url)
+          .then(res => res.text())
+          .then(html => {
+            const parser = new DOMParser();
+            const htmlDoc = parser.parseFromString(html, "text/html");
+            const note = htmlDoc.querySelector('main.content');
+            if (note !== null) {
+              // This should only happen for chapter cross references
+              // (since there is no id in the URL)
+              // remove the first header
+              if (note.children.length > 0 && note.children[0].tagName === "HEADER") {
+                note.children[0].remove();
+              }
+              const html = processXRef(null, note);
+              instance.setContent(html);
+            } 
+          }).finally(() => {
+            instance.enable();
+            instance.show();
+          });
+        }
+      }, function(instance) {
+      });
+    }
+        let selectedAnnoteEl;
+        const selectorForAnnotation = ( cell, annotation) => {
+          let cellAttr = 'data-code-cell="' + cell + '"';
+          let lineAttr = 'data-code-annotation="' +  annotation + '"';
+          const selector = 'span[' + cellAttr + '][' + lineAttr + ']';
+          return selector;
+        }
+        const selectCodeLines = (annoteEl) => {
+          const doc = window.document;
+          const targetCell = annoteEl.getAttribute("data-target-cell");
+          const targetAnnotation = annoteEl.getAttribute("data-target-annotation");
+          const annoteSpan = window.document.querySelector(selectorForAnnotation(targetCell, targetAnnotation));
+          const lines = annoteSpan.getAttribute("data-code-lines").split(",");
+          const lineIds = lines.map((line) => {
+            return targetCell + "-" + line;
+          })
+          let top = null;
+          let height = null;
+          let parent = null;
+          if (lineIds.length > 0) {
+              //compute the position of the single el (top and bottom and make a div)
+              const el = window.document.getElementById(lineIds[0]);
+              top = el.offsetTop;
+              height = el.offsetHeight;
+              parent = el.parentElement.parentElement;
+            if (lineIds.length > 1) {
+              const lastEl = window.document.getElementById(lineIds[lineIds.length - 1]);
+              const bottom = lastEl.offsetTop + lastEl.offsetHeight;
+              height = bottom - top;
+            }
+            if (top !== null && height !== null && parent !== null) {
+              // cook up a div (if necessary) and position it 
+              let div = window.document.getElementById("code-annotation-line-highlight");
+              if (div === null) {
+                div = window.document.createElement("div");
+                div.setAttribute("id", "code-annotation-line-highlight");
+                div.style.position = 'absolute';
+                parent.appendChild(div);
+              }
+              div.style.top = top - 2 + "px";
+              div.style.height = height + 4 + "px";
+              div.style.left = 0;
+              let gutterDiv = window.document.getElementById("code-annotation-line-highlight-gutter");
+              if (gutterDiv === null) {
+                gutterDiv = window.document.createElement("div");
+                gutterDiv.setAttribute("id", "code-annotation-line-highlight-gutter");
+                gutterDiv.style.position = 'absolute';
+                const codeCell = window.document.getElementById(targetCell);
+                const gutter = codeCell.querySelector('.code-annotation-gutter');
+                gutter.appendChild(gutterDiv);
+              }
+              gutterDiv.style.top = top - 2 + "px";
+              gutterDiv.style.height = height + 4 + "px";
+            }
+            selectedAnnoteEl = annoteEl;
+          }
+        };
+        const unselectCodeLines = () => {
+          const elementsIds = ["code-annotation-line-highlight", "code-annotation-line-highlight-gutter"];
+          elementsIds.forEach((elId) => {
+            const div = window.document.getElementById(elId);
+            if (div) {
+              div.remove();
+            }
+          });
+          selectedAnnoteEl = undefined;
+        };
+          // Handle positioning of the toggle
+      window.addEventListener(
+        "resize",
+        throttle(() => {
+          elRect = undefined;
+          if (selectedAnnoteEl) {
+            selectCodeLines(selectedAnnoteEl);
+          }
+        }, 10)
+      );
+      function throttle(fn, ms) {
+      let throttle = false;
+      let timer;
+        return (...args) => {
+          if(!throttle) { // first call gets through
+              fn.apply(this, args);
+              throttle = true;
+          } else { // all the others get throttled
+              if(timer) clearTimeout(timer); // cancel #2
+              timer = setTimeout(() => {
+                fn.apply(this, args);
+                timer = throttle = false;
+              }, ms);
+          }
+        };
+      }
+        // Attach click handler to the DT
+        const annoteDls = window.document.querySelectorAll('dt[data-target-cell]');
+        for (const annoteDlNode of annoteDls) {
+          annoteDlNode.addEventListener('click', (event) => {
+            const clickedEl = event.target;
+            if (clickedEl !== selectedAnnoteEl) {
+              unselectCodeLines();
+              const activeEl = window.document.querySelector('dt[data-target-cell].code-annotation-active');
+              if (activeEl) {
+                activeEl.classList.remove('code-annotation-active');
+              }
+              selectCodeLines(clickedEl);
+              clickedEl.classList.add('code-annotation-active');
+            } else {
+              // Unselect the line
+              unselectCodeLines();
+              clickedEl.classList.remove('code-annotation-active');
+            }
+          });
+        }
+    const findCites = (el) => {
+      const parentEl = el.parentElement;
+      if (parentEl) {
+        const cites = parentEl.dataset.cites;
+        if (cites) {
+          return {
+            el,
+            cites: cites.split(' ')
+          };
+        } else {
+          return findCites(el.parentElement)
+        }
+      } else {
+        return undefined;
+      }
+    };
+    var bibliorefs = window.document.querySelectorAll('a[role="doc-biblioref"]');
+    for (var i=0; i<bibliorefs.length; i++) {
+      const ref = bibliorefs[i];
+      const citeInfo = findCites(ref);
+      if (citeInfo) {
+        tippyHover(citeInfo.el, function() {
+          var popup = window.document.createElement('div');
+          citeInfo.cites.forEach(function(cite) {
+            var citeDiv = window.document.createElement('div');
+            citeDiv.classList.add('hanging-indent');
+            citeDiv.classList.add('csl-entry');
+            var biblioDiv = window.document.getElementById('ref-' + cite);
+            if (biblioDiv) {
+              citeDiv.innerHTML = biblioDiv.innerHTML;
+            }
+            popup.appendChild(citeDiv);
+          });
+          return popup.innerHTML;
+        });
+      }
+    }
+  });
+  </script>
+</div> <!-- /content -->
+
+
+
+
+</body></html>

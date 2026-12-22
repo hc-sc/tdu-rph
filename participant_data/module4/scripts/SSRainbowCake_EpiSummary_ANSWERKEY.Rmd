@@ -1,0 +1,343 @@
+---
+title: "S. S. Rainbow Cake Outbreak Report"
+author: "(Your name here)"
+date: "`r Sys.Date()`"
+output: pdf_document
+---
+
+```{r setup, include=FALSE}
+
+# Set global knitr options for the RMD file.
+# Note 1: by default, the output of your RMD file will be saved to the same directory that the RMD file is currently saved in. 
+# Note 2: If you use pdf_document as your output, you will need to have some version of LaTeX installed on your computer. The easiest solution to this I have found is to use install.packages("tinytex") to install the tinytex package, then execute tinytex::install_tinytex() in your console. Otherwise, change the output to html_output for an html document output instead. 
+
+knitr::opts_chunk$set(
+  echo = FALSE, # hide the code from the final output, but displays the results
+  message = FALSE,# hides messages from the output, including package-load messages
+  warning = FALSE) # hides warning messages (note: you may want to disable this until you're comfortable that your code is working properly)
+
+# Update this line to your own working directory:
+knitr::opts_knit$set(root.dir = "C:/TDU_Rtraining/RPH")
+
+# Load required packages
+library(tidyverse)
+library(flextable)
+
+```
+
+## Introduction
+
+<!-- Let's introduce the situation here with a brief summary of modules 1-4  -->
+
+
+*D.N.P. Cruise Lines* has recently emerged as a premier, budget-friendly cruise line that operates out of the port of Halifax, Nova Scotia. Shortly after departing Halifax on February 10th, passengers started reporting with symptoms of illness. 
+
+An epidemiological investigation has been on-going with the assistance of the ship's crew. The following report outlines the current status of the investigation and any leads that have been identified to date. 
+
+
+## Case Summary 
+
+
+<!-- Please draft a short summary of cases in this section that includes a breakdown of the following:  -->
+
+<!-- 1. Total number of cases who have reported to the ship infirmary -->
+<!-- 2. Onset date range of cases  -->
+<!-- 3. Case breakdown by sex -->
+<!-- 4. Case breakdown by age range  -->
+
+The following table outlines information on the total number of cases reporting to the ship's infirmary between February 10 and February 14. 
+
+```{r}
+
+# Rather than go back and re-process all the datasets from modules 1-4, we have instead saved the modified datasets into your participant_data/module4/data folder for you to reload directly in to R and work from. Go ahead and import the data using the same read_tsv functions we used earlier, starting with the symptoms_manifest file.   
+
+
+symptoms_manifest <- read_tsv("participant_data/module4/data/symptoms_manifest.txt")
+    
+# Now that we have our dataset to work with, lets create a summar from the data and output a nice flextable to show the case information that we're interested in in our report. 
+
+#Recall that we want to summarize our dataset to include the following:
+
+#1. Total number of cases who have reported to the ship infirmary
+#2. Onset date range of cases 
+#3. Case breakdown by sex
+#4. Case breakdown by age range 
+
+# Create a tibble (data frame) of the summaries we're interested in. 
+# For this, we're going to feed our results directly into a flextable, so I'll opt to 
+# create the summary table as close to the final table I'm envisioning as possible. 
+
+# My plan is to have 2 columns, with nested headers for total cases, onset dates, sex distribution, and age distribution.
+# I'll maintain all these data in 2 columns using the paste0() function - this lets me put multiple values into the same 
+# cell without any breaks. 
+
+# I'll note finally, that as always - there are a ton of different ways to accomplish these tasks. This example is not designed to be the easiest or most elegant, but hopefully is readable and clear enough to follow along. Try to think of other ways you could create a table that captures the required information! 
+
+symptoms_manifest %>% summarize("Total Cases" = paste0(length(PersonID)), 
+                                "Onset Date Range" = paste0(min(onset.date), " to ", max(onset.date)),
+                                "Sex Distribution" = paste0("Female: ", 
+                                                        round(mean(Gender == "Female", na.rm = TRUE), 2),
+                                                        " | Male: ",
+                                                        round(mean(Gender == "Male", na.rm = TRUE),2)
+                                ),
+                                "Age Distribution" = "n(%)",
+                                "0-10" = paste0(sum(Age < 11), " (", round(sum(Age < 11)/length(PersonID),2), ")"),
+                                "11-20" = paste0(sum(Age < 21 & Age > 10), " (", round(sum(Age < 21 & Age > 10)/length(PersonID),2), ")"),
+                                "21-30" = paste0(sum(Age < 31 & Age > 20), " (", round(sum(Age < 31 & Age > 20)/length(PersonID),2), ")"),
+                                "31-40" = paste0(sum(Age < 41 & Age > 30), " (", round(sum(Age < 41 & Age > 30)/length(PersonID),2), ")"),
+                                "41-50" = paste0(sum(Age < 51 & Age > 40), " (", round(sum(Age < 51 & Age > 40)/length(PersonID),2), ")"),
+                                "51-60" = paste0(sum(Age < 61 & Age > 50), " (", round(sum(Age < 61 & Age > 50)/length(PersonID),2), ")"),
+                                "61-70" = paste0(sum(Age < 71 & Age > 60), " (", round(sum(Age < 71 & Age > 60)/length(PersonID),2), ")"),
+                                "71-80" = paste0(sum(Age < 81 & Age > 70), " (", round(sum(Age < 81 & Age > 70)/length(PersonID),2), ")"),
+                                "81-90" = paste0(sum(Age < 91 & Age > 80), " (", round(sum(Age < 91 & Age > 80)/length(PersonID),2), ")"),
+                                "Over 90" = paste0(sum(Age > 90), " (", round(sum(Age > 90)/length(PersonID),2), ")")) %>%
+  pivot_longer(
+    cols = everything(),
+    names_to = "var",
+    values_to = "value"
+  ) -> ft
+
+
+# Now lets turn that tibble into a flextable! 
+ft %>%
+  #invoke flextable object
+  flextable() %>%
+  #Change header labels
+  set_header_labels(var = "Case Characteristic", value = "Summary") %>%
+  theme_zebra() %>%
+  fontsize(size = 10, part = "all") %>%
+  padding(padding = 4, part = "all") %>%
+  bold(part = "header") %>%
+  bold(i = 1:4, j = 1) %>%
+  bg(bg = "#7D7D7D", part = "header") %>%
+  color(color = "white", part = "header") %>%
+  bg(i = 4, bg = "lightgrey") %>%
+  merge_at(i = 4, j = 1:2) %>%
+  padding(i = 5:14, j = 1, padding.left = 20) %>%
+  align(j = 1, align = "left", part = "all") %>%
+  align(j = 2, align = "center", part = "all") %>%
+  width(j = 1, width = 2) %>%
+  width(j = 2, width = 3) %>%
+  set_table_properties(layout = "fixed", align = "center")
+
+```
+
+
+
+## Case Symptoms and case definition 
+
+<!-- Please describe symptoms being experienced by cases, and provide the case definition for both cases reporting **general illness** and those reporting more **serious illness**.  -->
+<!-- Provide a short statement about the concerns surrounding the **serious illness** cases and some examples of infectious disease that may cause them. -->
+<!-- Please provide total number of cases who meet each of the two case definitions either in tabular or text format. -->
+
+
+1. *General Illness* case definition: any passenger on board the *S.S. Rainbow Cake* experiencing symptoms related to *abdominal pain and/or general malaise* between the dates of February 10-14.  
+2. *Serious Illness* case definition: any passenger on board the *S.S. Rainbow Cake experiencing symptoms including fever and bloody stool* between the dates of February 10-14.
+
+
+<!-- Noting that we can get these numbers by simply adding up the general and serious cases from the symptoms_manifest dataset we loaded already -->
+Total number of cases matching *general illness* case definition: **69**
+
+Total number of cases matching *serious illness* case definition: **38**
+
+
+<!-- Let's go ahead and subsection this to add an extra table of symptoms: -->
+### Symptoms table
+
+The distribution of symptoms among cases is as follows: 
+```{r}
+
+# Sum the number of cases presenting with each symptom for each day
+# We'll present this in a simple flextable
+symptoms_table <- 
+  symptoms_manifest %>%
+  summarize(
+    # Remember using across() earlier? Let's apply it here again!
+    across(
+      c(vomiting, diarrhea, headache, bloody.stool, fever),
+      ~ sum(.x, na.rm = TRUE)
+    )
+  ) %>%
+  pivot_longer(
+    cols = everything(),
+    names_to = "Symptom",
+    values_to = "n"
+  )
+
+# Nothing fancy here - let's just make a basic flextable object to print to our document:
+symptoms_table %>% flextable() %>% theme_zebra()
+```
+
+
+## Epidemiologic curve
+
+<!-- Please embed your epidemiological curve of *serious illnesses* from Module 3 here, by including the code in the r-chunk below. We have included an extract of the symptoms_manifest dataset in the `participant_data/module4` folder for you to use.  -->
+
+<!-- (Note: Normally, we would make several edits to the curve to have it look more like a proper epi-curve. For the purposes of this exercise though, replicating the code exactly how we did it in Module 3 is sufficient. If you'd like to challenge yourself, however, please feel free to modify the curve how you see fit.) -->
+
+
+```{r fig.height=8, fig.width=8}
+
+# OPTION 1: Here's the code from module 3 - totally works, though a little basic! 
+
+# symptoms_manifest %>%
+#   group_by(onset.date) %>%
+#   count() %>% 
+#   ggplot(aes(x = onset.date, y = n)) + 
+#   geom_col()
+
+# OPTION 2: Here's something a little more visually appealing for a report
+# Note: we'll cover many of these options in the R Data Viz course 
+
+
+# First, I'm going to create an object that contains the most recent date from the symptoms_manifest object. 
+# We'll use this last_date object in the code below.
+last_date <- max(symptoms_manifest$onset.date, na.rm = TRUE)
+
+# Start with your symptoms data frame:
+symptoms_manifest %>%
+  # Build the basic plot, using geom_col and y=1 to stack cases individually
+  ggplot(aes(x = onset.date, y = 1)) +
+  geom_col(
+    fill = "grey20",
+    colour = "white",
+    linewidth = 0.4,
+    width = 1
+  ) +
+  # Let's set the date breaks and format:
+  scale_x_date(
+    date_breaks = "1 day",
+    date_labels = "%b %d"
+  ) +
+  # Set limits and tick intervals for the y-axis:
+  scale_y_continuous(
+    limits = c(0, 30), # set limits of the y-axis
+    breaks = seq(0, 30, 5), #set y-axis ticks to 5x
+    expand = expansion(mult=0) # remove the small gap btw plot and x-axis
+  ) +
+  labs(
+    x = "Date of symptom onset",
+    y = "Number of cases (general + serious illness)"
+  ) +
+  # Totally optional, but since we're here anyways, let's  add a box to note that our data stopped, but illnesses may not have
+  annotate(
+    "rect",
+    # Set the boundaries for the 4 sides of the box (using the last_date object):
+    xmin = last_date + 0.5, 
+    xmax = last_date + 2.5,
+    ymin = 0,
+    ymax = 30,
+    # Set fill and outline colors
+    fill = "grey90",
+    colour = "grey60"
+  ) +
+  annotate(
+    "label",
+    x = last_date + 1.5,
+    y = 30/2, #halfway point of ymax
+    label = "No data yet available",
+    angle = 90,
+    fill = "white",
+    size = 5
+  ) +
+  theme_classic() +
+  theme(
+    axis.text.x = element_text(angle = 60, hjust = 1)
+  )
+
+```
+
+
+<!-- Provide a brief interpretation of the epidemiologic curve. In your interpretation, include why the curve appears to indicate a point-source outbreak, and provide additional details from your summaries including the **boarding dates** and **membership status** of passengers experiencing **serious symptom outcomes**.  -->
+
+The chart shows that the number of cases experiencing serious illness peaked on **Febuary 12**. Notably, all serious illness cases boarded the vessel on February 9th, 2025. Given the distribution of cases and obvious peak, as well as the common symptoms experienced by cases, a common-source, foodborne outbreak is suspected to have originated aboard the vessel. 
+
+All serious cases reported fever and bloody diarrhea as symptoms. No deaths have occured. No obvious differences related to sex or age. Data after Febuary 14 are currently unavailable. 
+
+
+## Food investigation summary 
+
+<!-- Provide a brief description about the information you have received regarding the meal services provided on February 9th.  -->
+
+<!-- Include the table of attack rates for general and serious illness outcomes for each menu item.  -->
+
+<!-- Indicate which menu items appear to be the most risky for causing illnesses aboard the ship. -->
+
+According to the table below, the food item with the highest attack rate was **Deviled Eggs**, with an attack rate of over 50% among both general and serious cases. No food testing has yet been completed, and laboratory confirmation is unavailable. However, egg products such as mayonnaise that are used in the making of deviled eggs are common vehicles for bacterial contamination with agents including (but not limited to) *Salmonella*. 
+
+```{r}
+# Note: we've saved a copy of the food_symp_joined table in your participant data for module 4. 
+food_symp_joined <- read_tsv("participant_data/module4/data/food_symp_joined.txt")
+
+# Lets pull up that table and re-calculate our attack rates using across() the same way that we did for Module 3: 
+# This time, however, we want to summarize both the general attack rate and the serious attack rate, so first we'll 
+# reshape the data, group by food type, and provide a summary table that includes useful information. See below: 
+
+food_symp_joined %>%
+  # First, reshape into long format
+  pivot_longer(
+    cols = gsalad:vanicecr,
+    names_to = "Menu Item",
+    values_to = "exposed"
+  ) %>% 
+  # Filter for food items consumed, removing the NA's
+  filter(exposed == 1) %>% 
+  # Group by the food type
+  group_by(`Menu Item`) %>% 
+  # Calculate numbers of passengers (and cases) who consumed the item, and attack rate among general and serious cases. 
+  summarise(
+    n.exposed = n(),
+    general.cases = sum(general.case == 1, na.rm = TRUE),
+    serious.cases = sum(serious.case == 1, na.rm = TRUE),
+    general.AR = round(general.cases / n.exposed * 100, 2),
+    serious.AR = round(serious.cases / n.exposed * 100, 2)
+  ) %>%
+  # Here I'm copy/pasting from Module 4, but removed the _AR at the end of each item name
+  mutate(
+    `Menu Item` = recode(
+      `Menu Item`, #specify which variable to recode in first argument
+      gsalad    = "Green Salad",
+      csalad    = "Caesar Salad",
+      oyster    = "Raw Oysters",
+      shcocktl  = "Shrimp Cocktail",
+      deggs     = "Deviled Eggs",
+      ssteak    = "Sirloin Steak",
+      fcbreast  = "Fancy Chicken Breast",
+      pchsalmon = "Poached Salmon",
+      ppasta    = "Pasta Primavera",
+      choclava  = "Chocolate Lava Cake",
+      nycake    = "New York Cheesecake",
+      vanicecr  = "Vanilla Ice Cream"
+    )
+  ) %>% 
+  rename( # new_name = old_name
+    "Exposed" = n.exposed,
+    "General.Illness" = general.cases,
+    "Serious.Illness" = serious.cases,
+    "Attack Rate % (General illness)" = general.AR,
+    "Attack Rate % (Serious illness)" = serious.AR
+  ) %>% 
+  flextable() %>% 
+  colformat_double(
+    j = c("Attack Rate % (General illness)","Attack Rate % (Serious illness)"),
+    digits = 0, 
+    suffix = "%")
+```
+
+
+
+
+## Recommendations and next steps
+
+
+<!-- Using your best epidemiological skills, provide any recommendations you can to the captain of the ship, and outline any next-steps that you would undertake at this point in the cruise.  -->
+
+<!-- Indicate any additional questions or concerns that you have about the epidemiologic investigation so far, and highlight any missing information.  -->
+
+
+The *S. S. Rainbow Cake* appears to have recently experienced an outbreak of foodborne gastroenteritis. Laboratory confirmation will be required for confirmation, but the epidemiological evidence currently points to exposure to contaminated **deviled eggs**.
+
+Any remaining food products used in the production of deviled eggs should be removed from distribution for consumption, and samples should be kept for laboratory testing and confirmation. The ships kitchens and food preparation areas will need to undergo a full audit to ensure safe food handling practices are being followed. 
+
+All passengers and crew aboard the **S.S. Rainbow Cake** should be notified, and any who believed that they have been exposed to the dining services on Feb 9th should self-report to the ship infirmary for a check-up. Passengers experiencing any symptoms related to gastrointestinal upset, headache, chills, or general malaise should consult medical attention if they have not already done so. 
+

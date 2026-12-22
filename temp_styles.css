@@ -5,12 +5,12 @@
 
 /* Light background tint */
 body {
-  background-color: #f7fbfc; /* subtle very light teal */
+  background-color: #f7fbfc; /* very light, not quite white */
 }
 
 /* Headings */
 h1, h2, h3, h4, h5, h6 {
-  color: #0f5f73; /* dark teal */
+  color: #072F39; /* dark teal */
   font-weight: 700;
 }
 
@@ -21,10 +21,10 @@ font-size: 4rem !important;
 
 /* Links */
 a {
-  color: #1d7ea7; /* blue-teal */
+  color: #072F39; /* blue-teal */
 }
 a:hover {
-  color: #14556f;
+  color: #072F39;
   text-decoration: underline;
 }
 

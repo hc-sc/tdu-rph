@@ -19,10 +19,12 @@ website:
         href: module03.html
       - text: "Module 4"
         href: module04.html
+      - text: "Github Repo"
+        href: https://github.com/hc-sc/tdu-rph/
 
 format:
   html:
-    theme: sketchy
+    theme: journal
     toc: true
     toc-location: right
     toc-depth: 4
