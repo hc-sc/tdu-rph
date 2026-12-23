@@ -1,7 +1,7 @@
 ## Welcome to R for Public Health 
 
 
-R for public health is a new course for 2026, created by the PHAC-ROEMB Training and Development Unit.
+R for public health is a new course first piloted in 2026, created by the PHAC-ROEMB Training and Development Unit.
 
 Join us for three days of instruction and practice in R as we follow a case study that takes us aboard the **S. S. Rainbow Cake**, introduces us to her mysterious crew, and tracks an unknown disease aboard the vessel. 
 
