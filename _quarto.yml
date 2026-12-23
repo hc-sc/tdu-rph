@@ -19,7 +19,7 @@ website:
         href: module03.html
       - text: "Module 4"
         href: module04.html
-      - text: "Github Repo"
+      - text: "Github Repository"
         href: https://github.com/hc-sc/tdu-rph/
 
 format:
